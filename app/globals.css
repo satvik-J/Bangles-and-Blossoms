@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Core palette — extracted from logo */
+  --color-cream:        #FAF5EE;
+  --color-cream-mid:    #F2E8D8;
+  --color-cream-deep:   #E8D9C4;
+  --color-gold:         #C4A054;
+  --color-gold-light:   #DEC07A;
+  --color-gold-pale:    #F0E4C4;
+  --color-gold-dark:    #9B7D3A;
+  --color-rose:         #C4847A;
+  --color-rose-light:   #EDD5CC;
+  --color-rose-pale:    #F7EDE9;
+  --color-text:         #4A2E2E;
+  --color-text-mid:     #7A5050;
+  --color-text-muted:   #A88070;
+  --color-border:       #E0CDB8;
+  --color-border-light: #EDE0D0;
+  --font-display: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+}
+
+@theme {
+  --color-gold:         #C4A054;
+  --color-gold-light:   #DEC07A;
+  --color-gold-dark:    #9B7D3A;
+  --color-cream:        #FAF5EE;
+  --color-rose:         #C4847A;
+  --color-rose-light:   #EDD5CC;
+  --color-text-deep:    #4A2E2E;
+  --font-display: 'Cinzel', serif;
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+}
+
+/* NOTE: do NOT reset margin/padding on `*` here.
+   This file is unlayered, and in Tailwind v4 unlayered rules beat the
+   layered utility classes (mx-auto, px-4, mb-*, gap-*), breaking all
+   centering and spacing. Tailwind's preflight already resets margins
+   inside its base layer, so utilities still win. */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-text);
+}
+
+/* Cinzel for the most premium display text */
+.font-display { font-family: var(--font-display); }
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmerGold {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-10px) rotate(0.5deg); }
+  66%       { transform: translateY(-4px) rotate(-0.5deg); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.7s ease forwards; }
+.animate-scale-in   { animation: scaleIn 0.45s ease forwards; }
+.animate-float      { animation: floatSlow 5s ease-in-out infinite; }
+
+/* ── Glass card ─────────────────────────────── */
+.glass-card {
+  background: rgba(255, 252, 247, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(196, 160, 84, 0.18);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 24px rgba(155, 125, 58, 0.08);
+}
+
+/* ── Gold shimmer text ──────────────────────── */
+.shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    var(--color-gold-dark) 0%,
+    var(--color-gold-light) 30%,
+    #F0E4C4 50%,
+    var(--color-gold-light) 70%,
+    var(--color-gold-dark) 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerGold 4s linear infinite;
+}
+
+/* ── Decorative divider ─────────────────────── */
+.divider-gold {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 0.75rem auto;
+}
+.divider-gold::before,
+.divider-gold::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold));
+}
+.divider-gold::after {
+  background: linear-gradient(to left, transparent, var(--color-gold));
+}
+
+/* ── Section label ──────────────────────────── */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* ── Gradient backgrounds ───────────────────── */
+/* ── Beige lime-wash plaster finish ─────────────
+   Soft mottled tonal patches (radial gradients) layered over a
+   warm beige base, finished with a faint fractal-noise grain so it
+   reads like hand-applied lime wash rather than a flat gradient. */
+.gradient-hero {
+  background-color: #EDE0CB;
+  background-image:
+    radial-gradient(ellipse 50% 42% at 16% 20%, rgba(255, 252, 246, 0.95) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 46% at 84% 16%, rgba(210, 188, 152, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 58% 52% at 78% 82%, rgba(199, 174, 137, 0.5) 0%, transparent 58%),
+    radial-gradient(ellipse 42% 40% at 28% 80%, rgba(252, 246, 236, 0.9) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 36% at 58% 50%, rgba(206, 182, 146, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 45% 30%, rgba(255, 253, 248, 0.7) 0%, transparent 55%),
+    linear-gradient(155deg, #F6EEDF 0%, #E9DAC2 50%, #DECDB0 100%);
+  position: relative;
+}
+
+.gradient-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
+}
+
+/* ── Buttons ────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #C4A054, #9B7D3A);
+  color: #FAF5EE;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 4px 18px rgba(155, 125, 58, 0.28);
+  text-decoration: none;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(155, 125, 58, 0.4);
+  background: linear-gradient(135deg, #DEC07A, #C4A054);
+}
+.btn-gold:active { transform: translateY(0); }
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-gold-dark);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.82rem 2rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-gold);
+  cursor: pointer;
+  transition: all 0.28s ease;
+  text-decoration: none;
+}
+.btn-outline-gold:hover {
+  background: linear-gradient(135deg, #C4A054, #9B7D3A);
+  color: #FAF5EE;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(155, 125, 58, 0.3);
+}
+
+/* ── Compat aliases — duplicate definitions for legacy components ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #C4A054, #9B7D3A);
+  color: #FAF5EE;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.8rem 2rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 4px 18px rgba(155, 125, 58, 0.28);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(155, 125, 58, 0.4);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-gold-dark);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.82rem 2rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-gold);
+  cursor: pointer;
+  transition: all 0.28s ease;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: linear-gradient(135deg, #C4A054, #9B7D3A);
+  color: #FAF5EE;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold-dark); }
+
+/* ── Reduced motion ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
